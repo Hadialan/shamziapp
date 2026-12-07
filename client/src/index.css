@@ -1,0 +1,241 @@
+:root{--navy:#071a33;--navy2:#0b2547;--card:#0e2c52;--gold:#fbb92b;--blue:#1b8fd6;--text:#e8eef7;--muted:#a9b9d0;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--navy);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1a1a;font-weight:600;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;font:600 15px Poppins}
+.btn:hover{filter:brightness(1.08)}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.2}
+h2 span,h1 span{color:var(--gold)}
+.bar{width:44px;height:3px;background:var(--gold);margin:10px 0 20px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s}
+header.solid{background:rgba(7,26,51,.94);backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{background:#fff;border-radius:12px;padding:3px 10px;display:flex}
+.logo img{height:46px;display:block}
+.links{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+.links a{padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.active{border-color:var(--gold)}
+.menu{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+/* hero */
+.hero{min-height:720px;position:relative;display:flex;align-items:center;padding-top:72px;
+ background:linear-gradient(90deg,rgba(7,26,51,.94) 0%,rgba(7,26,51,.74) 38%,rgba(7,26,51,.12) 72%,rgba(7,26,51,.05) 100%),url('/Modern%20Travel%20Agency%20Hero%20Office.png') center 42%/cover no-repeat}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;width:100%}
+h1{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:1.08;margin-bottom:18px}
+.hero p{max-width:440px;color:#fff}
+.stack{position:relative;height:380px}
+.photo{position:absolute;border:4px solid #fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;align-items:flex-end;padding:14px;font-style:italic;font-size:19px;font-weight:500}
+.photo.a{width:210px;height:290px;left:10px;top:10px;transform:rotate(-3deg);background:linear-gradient(180deg,#f6a15b,#d96c8a 45%,#2a6fb0 46%,#fff 70%,#2f6fd0)}
+.photo.b{width:190px;height:270px;left:230px;top:50px;transform:rotate(4deg);background:linear-gradient(180deg,#6fa8e0,#cfe3f6 40%,#2a6f66 55%,#17a2c0)}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 0;border-bottom:1px solid var(--line)}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat i{font-style:normal;font-size:28px}
+.feat b{display:block;font-size:15px}
+.feat small{color:var(--muted);font-size:13px}
+.services{margin:28px 0;padding:54px 28px 34px;border-radius:20px;background:linear-gradient(90deg,rgba(7,26,51,.93),rgba(7,26,51,.78)),url('/services.jpg') center/cover no-repeat}
+.services-head{text-align:center;margin-bottom:30px}
+.services-head .bar{margin:10px auto 16px}
+.services-head p{color:var(--muted)}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.service-card{display:block;min-height:190px;padding:24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(14,44,82,.95),rgba(11,37,71,.75));color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(251,185,43,.6);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.service-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.service-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:16px;border-radius:14px;background:rgba(251,185,43,.13);font-size:25px}
+.service-card h3{margin-bottom:7px;font-size:18px}
+.service-card p{color:var(--muted);font-size:14px;line-height:1.55}
+.service-action{display:flex;align-items:center;justify-content:space-between;margin-top:18px;color:var(--gold);font-size:13px;font-weight:600}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px 0}
+.more h3{font-size:22px;font-style:italic;font-weight:500}
+.more p{color:var(--muted);margin:8px 0 16px;max-width:380px}
+.chips{display:flex;gap:10px;margin-bottom:16px}
+.chips span{width:38px;height:38px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.more a.learn{color:var(--gold);font-weight:600;border-bottom:2px solid var(--gold)}
+.cards{position:relative;height:300px}
+.cards div{position:absolute;border:3px solid #fff;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.cards .c1{width:130px;height:190px;left:10px;top:60px;transform:rotate(-4deg);background:linear-gradient(180deg,#8cd0e6,#18a6b4 60%,#8a5a2b)}
+.cards .c2{width:150px;height:230px;left:130px;top:30px;background:linear-gradient(180deg,#9cc4ee,#e9f2fb 35%,#d86a4a 50%,#1c8fb5 75%)}
+.cards .c3{width:170px;height:260px;left:270px;top:0;transform:rotate(3deg);background:linear-gradient(180deg,#68a8ee,#d8e8f8 30%,#4e9a4f 60%,#2f7a46)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:70px 0}
+.about .img{height:340px;border:4px solid #fff;border-radius:12px;background:url('/aboutUs.jpg') center/cover no-repeat;position:relative;overflow:hidden}
+.about .img::after{content:"✈";position:absolute;right:50px;top:60px;font-size:54px;color:#2a3a50;transform:rotate(-12deg)}
+.about p{color:#cfdbec;margin-bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats i{font-style:normal;font-size:26px}
+.stats b{display:block;font-size:19px}
+.stats small{color:var(--muted)}
+
+/* destinations */
+.dest{text-align:center;padding:30px 0 70px}
+.dest .bar{margin:10px auto 26px}
+.tabs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;border:1.5px solid #4d7bb0;border-radius:999px;padding:5px;margin-bottom:30px}
+.tabs button{background:none;border:0;color:#fff;font:500 14px Poppins;padding:8px 22px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#1a1a1a;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.d{height:190px;border:1.5px solid #3c6ea8;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;font-weight:500;cursor:pointer;transition:transform .2s;text-align:left}
+.d:hover{transform:translateY(-4px)}
+.d::before{content:"";position:absolute;inset:0;background:var(--bg);z-index:0}
+.d::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(7,26,51,.85));z-index:0}
+.d span{position:relative;z-index:1}
+.d span:first-child::before{content:"📍 "}
+
+/* plan trip */
+.plan{background:var(--navy2);padding:70px 0}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:30px auto 0}
+form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+form input,form select,form textarea{background:var(--navy);border:1.5px solid #3c6ea8;border-radius:10px;padding:11px 14px;color:#fff;font:15px Poppins}
+form .full{grid-column:1/-1}
+form .btn{justify-self:start}
+#msg{grid-column:1/-1;color:var(--gold);min-height:24px}
+.plan .head{text-align:center}.plan .bar{margin:10px auto}
+
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+footer .logo img{height:36px}
+
+/* WhatsApp contact */
+.whatsapp{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;align-items:center;gap:9px;height:56px;padding:0 18px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.32);transition:transform .2s,box-shadow .2s}
+.whatsapp:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.38)}
+.whatsapp svg{width:30px;height:30px}
+
+/* admin */
+.adm{width:min(100% - 32px,1100px);margin:48px auto;padding:28px;background:var(--navy2);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.25)}
+.adm h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0}
+.adm .top,.adm .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adm .top{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.adm .sm{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid #42648b;border-radius:9px;background:#13365e;color:var(--text);font:500 14px Poppins,system-ui,sans-serif;cursor:pointer}
+.adm .sm:hover{background:#1b4777}
+.adm .sm.del{border-color:#9c4a4a;background:#612f39;color:#fff}
+.adm .tabs{display:flex;width:100%;justify-content:flex-start;gap:8px;margin:20px 0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.adm .tabs button{padding:10px 16px;color:var(--muted);border-radius:9px 9px 0 0;font:500 14px Poppins,system-ui,sans-serif}
+.adm .tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.adm .tabs button.on{background:var(--gold);color:#1a1a1a;font-weight:600}
+.adm .err{margin:14px 0;padding:12px 14px;border:1px solid #a34a53;border-radius:10px;background:#512934;color:#ffdce0}
+.adm .box{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.adm form{max-width:none;margin:0;gap:12px}
+.adm form.row{display:flex;align-items:center}
+.adm form.col{display:flex;flex-direction:column;align-items:stretch}
+.adm form.col h1{margin:4px 0}
+.adm form input,.adm form select,.adm form textarea,.adm td select{width:100%;min-width:0;background:#081d37;border:1px solid #42648b;border-radius:9px;padding:10px 12px;color:#fff;font:14px Poppins,system-ui,sans-serif}
+.adm form.row input{flex:1 1 180px}
+.adm form label{width:100%;color:var(--muted)}
+.adm form .btn{min-height:42px;padding:10px 18px;white-space:nowrap}
+.adm .box>p{color:var(--muted)}
+.adm table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.adm th,.adm td{padding:13px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+.adm th{color:var(--muted);font-weight:600;white-space:nowrap}
+.adm tr:last-child td{border-bottom:0}
+.adm td small{color:var(--muted);overflow-wrap:anywhere}
+.adm td select{min-width:120px;padding:8px}
+.adm .dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:22px}
+.adm .dest-grid .d{height:150px}
+.adm .ok{color:var(--gold)}
+.adm .admin-services{align-items:stretch}
+.adm .admin-service-row{display:grid;grid-template-columns:90px minmax(150px,1fr) minmax(200px,2fr) auto;align-items:end;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.adm .admin-service-row label{min-width:0}
+
+@media(max-width:640px){
+	.service-grid{grid-template-columns:1fr}
+	.services{margin:20px 0;padding:42px 18px 20px}
+	.service-card{min-height:0;padding:20px}
+	.adm .admin-service-row{grid-template-columns:1fr 1fr}
+	.adm .admin-service-row label:nth-child(3){grid-column:1/-1}
+	.adm{width:min(100% - 20px,1100px);margin:16px auto;padding:16px}
+	.adm .top{align-items:flex-start}
+	.adm .top .row{justify-content:flex-start}
+	.adm .tabs{overflow-x:auto;white-space:nowrap}
+	.adm .tabs button{padding:9px 11px}
+	.adm .box{padding:14px}
+	.adm th,.adm td{padding:10px 8px}
+}
+
+@media(max-width:980px){
+	.wrap{padding:0 20px}
+	.hero{min-height:620px}
+	.hero .wrap{grid-template-columns:1fr 0.75fr}
+	.stack{height:330px}
+	.photo.a{width:180px;height:250px}
+	.photo.b{width:160px;height:230px;left:170px}
+	.features{grid-template-columns:repeat(2,1fr)}
+	.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+	.grid{grid-template-columns:repeat(3,1fr)}
+	.more{gap:20px}
+	.cards{transform:scale(.86);transform-origin:center}
+}
+
+@media(max-width:760px){
+	.wrap{padding:0 16px}
+	nav{height:64px}
+	.logo img{height:38px}
+	nav>.btn{display:none}
+	.menu{display:block;width:42px;height:42px}
+	.links{display:none;position:absolute;left:16px;right:16px;top:64px;flex-direction:column;gap:0;padding:8px;border:1.5px solid var(--line);border-radius:14px;background:rgba(7,26,51,.98);box-shadow:0 16px 30px rgba(0,0,0,.35)}
+	.links.open{display:flex}
+	.links li a{display:block;padding:12px 14px;border:0;border-radius:8px}
+	.links a:hover,.links a.active{background:rgba(251,185,43,.12);border:0}
+	.hero{min-height:auto;padding:110px 0 54px;background-position:center}
+	.hero .wrap{display:block}
+	.hero p{max-width:560px}
+	.hero .btn{margin-top:22px}
+	.stack{display:none}
+	h1{max-width:700px;font-size:clamp(38px,12vw,58px)}
+	.features{grid-template-columns:repeat(2,1fr);gap:20px 12px;padding:28px 0}
+	.features .feat{min-width:0}
+	.more{grid-template-columns:1fr;text-align:center}
+	.more p{margin-left:auto;margin-right:auto}
+	.chips{justify-content:center}
+	.cards{display:none}
+	.about{grid-template-columns:1fr;gap:28px;padding:50px 0}
+	.about .img{height:300px}
+	.grid{grid-template-columns:repeat(2,1fr)}
+	.dest{padding:24px 0 50px}
+	.plan{padding:50px 0}
+	form{grid-template-columns:1fr}
+	form .full,#msg{grid-column:1}
+	footer .wrap{justify-content:center;text-align:center}
+	footer .logo{margin:0 auto}
+	.whatsapp{right:14px;bottom:14px;height:52px;padding:0 15px}
+}
+
+@media(max-width:480px){
+	:root{--line:rgba(255,255,255,.16)}
+	.wrap{padding:0 14px}
+	.hero{padding:96px 0 42px}
+	h1{font-size:38px}
+	.hero p{font-size:15px}
+	.btn{padding:11px 20px;font-size:14px}
+	.features{grid-template-columns:1fr 1fr}
+	.feat{gap:9px}
+	.feat i{font-size:22px}
+	.feat b{font-size:13px}
+	.feat small{font-size:12px}
+	.services{border-radius:14px;margin:14px 0;padding:36px 12px 12px}
+	.services-head p{font-size:14px}
+	.service-grid{grid-template-columns:1fr;gap:12px}
+	.service-card{border-radius:12px}
+	.about .img{height:240px}
+	.stats b{font-size:16px}
+	.stats small{font-size:11px}
+	.tabs{width:100%;border-radius:12px}
+	.tabs button{flex:1 1 auto;padding:7px 10px;font-size:13px}
+	.grid{grid-template-columns:1fr}
+	.d{height:210px}
+	form input,form select,form textarea{width:100%;font-size:16px}
+	form .btn{width:100%;justify-content:center}
+	footer{padding:28px 0}
+	footer .wrap{flex-direction:column}
+	.whatsapp span{display:none}
+	.whatsapp{width:52px;padding:0;justify-content:center;border-radius:50%}
+	.adm .admin-service-row{grid-template-columns:1fr}
+	.adm .admin-service-row label:nth-child(3){grid-column:auto}
+	.adm table{min-width:620px}
+}
