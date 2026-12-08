@@ -1,2 +1,1 @@
-{"name":"shamzi-server","type":"module","scripts":{"start":"node index.js","dev":"node --watch index.js"},
-"dependencies":{"cors":"^2.8.5","express":"^4.19.2","jsonwebtoken":"^9.0.2"}}
+{"name":"shamzi-server","type":"module","scripts":{"start":"node index.js","dev":"node --watch index.js"},"dependencies":{"@neondatabase/serverless":"^1.2.2","cors":"^2.8.5","express":"^4.19.2","jsonwebtoken":"^9.0.2"}}
