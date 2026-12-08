@@ -17,6 +17,3 @@ Set `ADMIN_USER`, `ADMIN_PASS`, and a securely generated `JWT_SECRET` before sta
 - Enquiries: view, set status (new/contacted/booked/closed), delete
 - Destinations: add, edit name/image URL, delete (shows on the public site instantly)
 - Site settings: hero title/text, contact phone/email
-
-## GitHub Pages
-The GitHub Actions workflow builds and publishes the client at `https://hadialan.github.io/shamziapp/`. Its default destinations are included in the static build; API-backed admin and enquiry features require the Express server to be deployed separately.
