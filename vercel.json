@@ -21,7 +21,7 @@
       "source": "/admin",
       "destination": {
         "service": "client",
-        "path": "/"
+        "path": "/index.html"
       }
     },
     {
