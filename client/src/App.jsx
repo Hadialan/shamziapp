@@ -15,6 +15,17 @@ const defaultServices=[
   {icon:'🌴',title:'Holiday packages',description:'Thoughtfully planned trips for every kind of traveller.'},
   {icon:'📄',title:'Certificate attestation',description:'Support with document attestation requirements.'}
 ];
+const staticDestinations=[
+  ['Asia','Thailand','#7fd0d8','#2f7a4e'],['Asia','Japan','#a6c8f0','#d8564a'],
+  ['Asia','Bali','#8ac0e8','#2f6a3a'],['Asia','Dubai','#f0a868','#1d2e56'],
+  ['Europe','Santorini','#7fb4e8','#2a6fd0'],['Europe','Paris','#e8b27a','#6b7a99'],
+  ['North America','Banff','#9cc4ee','#2a6a4a'],['South America','Machu Picchu','#9cc4e8','#4e9a6a'],
+  ['Africa','Safari, Kenya','#f4b66a','#8a5a2a'],['Oceania','Sydney','#8ac0f0','#2a5a9a']
+].map(([region,name,start,end])=>({
+  id:`${region}-${name}`,region,name,bg:`linear-gradient(${start},${end})`,image:''
+}));
+const asset=filename=>`${import.meta.env.BASE_URL}${filename}`;
+const staticSite=import.meta.env.VITE_STATIC_SITE==='true';
 
 export default function App(){
   return location.pathname.startsWith('/admin')?<Admin/>:<Home/>;
@@ -22,10 +33,10 @@ export default function App(){
 
 /* ---------------- Public site ---------------- */
 function Home(){
-  const [dests,setDests]=useState([]),[set,setSet]=useState({}),[services,setServices]=useState(defaultServices),[region,setRegion]=useState('Asia');
+  const [dests,setDests]=useState(staticDestinations),[set,setSet]=useState({}),[services,setServices]=useState(defaultServices),[region,setRegion]=useState('Asia');
   const [menu,setMenu]=useState(false),[solid,setSolid]=useState(false);
   const [f,setF]=useState({name:'',phone:'',email:'',dest:'',date:'',pax:2,notes:''}),[msg,setMsg]=useState('');
-  useEffect(()=>{api('/destinations').then(setDests);api('/settings').then(setSet);api('/services').then(setServices).catch(()=>{});
+  useEffect(()=>{if(!staticSite){api('/destinations').then(setDests);api('/settings').then(setSet);api('/services').then(setServices).catch(()=>{})}
     const h=()=>setSolid(scrollY>40);addEventListener('scroll',h);return()=>removeEventListener('scroll',h)},[]);
   const regions=[...new Set(dests.map(d=>d.region))];
   const whatsappNumber='919633896904';
@@ -51,7 +62,7 @@ function Home(){
     catch(err){setMsg(err.message)}};
   return(<>
     <header className={solid?'solid':''}><div className="wrap"><nav>
-      <a className="logo" href="#home"><img src="/logo.png" alt="Shamzi Tours & Travels"/></a>
+      <a className="logo" href="#home"><img src={asset('logo.png')} alt="Shamzi Tours & Travels"/></a>
       <ul className={'links'+(menu?' open':'')} onClick={()=>setMenu(false)}>
         <li><a href="#home" className="active">Home</a></li><li><a href="#services">Services</a></li><li><a href="#destinations">Destinations</a></li>
         <li><a href="#about">About</a></li><li><a href="#plan">Contact</a></li></ul>
@@ -61,7 +72,7 @@ function Home(){
     <section className="hero" id="home"><div className="wrap"><div>
       <h1>{(set.heroTitle||'Fly High,\nPay Low').split(/\r?\n|<br\s*\/?>/i).map((line,i)=><Fragment key={i}>{i>0&&<br/>}{line}</Fragment>)}</h1><p>{set.heroText}</p>
       <a className="btn" href="#destinations">Explore destinations →</a></div>
-      <div className="stack"><img className="photo a" src="/photo.a.jpg" alt="Santorini, Greece"/><img className="photo b" src="/photo.b.jpg" alt="Banff, Canada"/></div></div></section>
+      <div className="stack"><img className="photo a" src={asset('photo.a.jpg')} alt="Santorini, Greece"/><img className="photo b" src={asset('photo.b.jpg')} alt="Banff, Canada"/></div></div></section>
 
     <main className="wrap">
       <div className="features">{[['✈️','Best price guarantee','The best deals for your dream trip.'],['🛡️','Safe & secure','Your safety is our priority.'],['🎧','24/7 support',"We're always here to help."],['🧭','Expert guides','Local experts for real experiences.']]
@@ -97,7 +108,7 @@ function Home(){
           <a key={d.id} className="d" href="#plan" style={{'--bg':bgOf(d)}} onClick={()=>setF({...f,dest:d.name})}><span>{d.name}</span><span>→</span></a>)}</div></section>
     </main>
 
-    <footer><div className="wrap"><a className="logo" href="#home"><img src="/logo.png" alt="Shamzi"/></a>
+    <footer><div className="wrap"><a className="logo" href="#home"><img src={asset('logo.png')} alt="Shamzi"/></a>
       <span>© {new Date().getFullYear()} Shamzi Tours &amp; Travels{set.phone&&` · ${set.phone}`}{set.email&&` · ${set.email}`}</span></div></footer>
     <a className="whatsapp" href={whatsappNumber?whatsappHref('Hello Shamzi Tours & Travels, I would like to know more about your travel services.'): '#plan'}
       target={whatsappNumber?'_blank':undefined} rel={whatsappNumber?'noopener noreferrer':undefined} aria-label="Chat with Shamzi Tours & Travels on WhatsApp">
@@ -174,7 +185,7 @@ function Login({onOk}){
   const [u,setU]=useState(''),[p,setP]=useState(''),[err,setErr]=useState('');
   const go=async e=>{e.preventDefault();try{onOk((await api('/login',{method:'POST',body:{username:u,password:p}})).token)}catch(x){setErr(x.message)}};
   return(<div className="adm" style={{maxWidth:380}}><form className="box row col" onSubmit={go}>
-    <a className="logo" style={{alignSelf:'flex-start'}} href="/"><img src="/logo.png" alt="Shamzi"/></a><h1>Admin login</h1>
+    <a className="logo" style={{alignSelf:'flex-start'}} href={import.meta.env.BASE_URL}><img src={asset('logo.png')} alt="Shamzi"/></a><h1>Admin login</h1>
     <input placeholder="Username" value={u} onChange={e=>setU(e.target.value)} autoFocus/>
     <input placeholder="Password" type="password" value={p} onChange={e=>setP(e.target.value)}/>
     {err&&<div className="err">{err}</div>}<button className="btn" type="submit">Log in</button></form></div>);
