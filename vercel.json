@@ -18,6 +18,13 @@
       }
     },
     {
+      "source": "/admin",
+      "destination": {
+        "service": "client",
+        "path": "/"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "client"
