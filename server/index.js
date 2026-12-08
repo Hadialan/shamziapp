@@ -3,6 +3,7 @@ import fs from 'fs'; import crypto from 'crypto'; import path from 'path'; impor
 const {PORT=5000,ADMIN_USER,ADMIN_PASS,JWT_SECRET}=process.env;
 if(!ADMIN_USER||!ADMIN_PASS||!JWT_SECRET){console.error('Set ADMIN_USER, ADMIN_PASS, and JWT_SECRET before starting the server.');process.exit(1)}
 const dir=path.dirname(fileURLToPath(import.meta.url)), F=path.join(dir,'data.json');
+const isVercel=process.env.VERCEL==='1';
 const g=(a,b)=>`linear-gradient(${a},${b})`;
 const defaultServices=[
  {icon:'✈️',title:'Flight tickets',description:'Find the right flights for your route and budget.'},
@@ -19,8 +20,8 @@ const seed={
   ['South America','Machu Picchu',g('#9cc4e8','#4e9a6a')],['Africa','Safari, Kenya',g('#f4b66a','#8a5a2a')],['Oceania','Sydney',g('#8ac0f0','#2a5a9a')]]
   .map(([region,name,bg])=>({id:crypto.randomUUID(),region,name,bg,image:''})),
  services:defaultServices,enquiries:[]};
-if(!fs.existsSync(F))fs.writeFileSync(F,JSON.stringify(seed,null,2));
-const db=()=>JSON.parse(fs.readFileSync(F,'utf8')), save=d=>fs.writeFileSync(F,JSON.stringify(d,null,2));
+if(!fs.existsSync(F)&&!isVercel)fs.writeFileSync(F,JSON.stringify(seed,null,2));
+const db=()=>fs.existsSync(F)?JSON.parse(fs.readFileSync(F,'utf8')):JSON.parse(JSON.stringify(seed)), save=d=>fs.writeFileSync(F,JSON.stringify(d,null,2));
 const s=(v,n=500)=>String(v??'').trim().slice(0,n);
 
 const app=express(); app.use(cors()); app.use(express.json({limit:'100kb'}));

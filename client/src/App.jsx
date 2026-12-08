@@ -28,7 +28,7 @@ function Home(){
   useEffect(()=>{api('/destinations').then(setDests);api('/settings').then(setSet);api('/services').then(setServices).catch(()=>{});
     const h=()=>setSolid(scrollY>40);addEventListener('scroll',h);return()=>removeEventListener('scroll',h)},[]);
   const regions=[...new Set(dests.map(d=>d.region))];
-  const whatsappNumber=(set.phone||'').replace(/\D/g,'');
+  const whatsappNumber='919633896904';
   const whatsappHref=message=>`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   const upd=k=>e=>setF({...f,[k]:e.target.value});
   const submit=async e=>{e.preventDefault();setMsg('');
