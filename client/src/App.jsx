@@ -25,7 +25,7 @@ export default function App(){
 function Home(){
   const [dests,setDests]=useState([]),[set,setSet]=useState({}),[services,setServices]=useState(defaultServices),[region,setRegion]=useState('Asia');
   const [menu,setMenu]=useState(false),[solid,setSolid]=useState(false);
-  const [f,setF]=useState({name:'',phone:'',email:'',dest:'',date:'',pax:2,notes:''}),[msg,setMsg]=useState('');
+  const [f,setF]=useState({name:'',phone:'',email:'',dest:'',date:'',pax:2,notes:''}),[msg,setMsg]=useState(''),[sentEnquiry,setSentEnquiry]=useState(null);
   useEffect(()=>{api('/destinations').then(setDests);api('/settings').then(setSet);api('/services').then(setServices).catch(()=>{});
     const h=()=>setSolid(scrollY>40);addEventListener('scroll',h);return()=>removeEventListener('scroll',h)},[]);
   const regions=[...new Set(dests.map(d=>d.region))];
@@ -33,24 +33,32 @@ function Home(){
   const whatsappNumber=contactPhone.replace(/\D/g,'');
   const whatsappHref=message=>`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   const upd=k=>e=>setF({...f,[k]:e.target.value});
-  const submit=async e=>{e.preventDefault();setMsg('');
-    try{await api('/enquiries',{method:'POST',body:f});
-      setMsg(`Thanks ${f.name.split(' ')[0]}, we've received your enquiry. We'll contact you soon.`);
-      if(whatsappNumber){
-        const message=[
-          'New Shamzi Tours & Travels enquiry',
-          `Name: ${f.name}`,
-          `Phone: ${f.phone}`,
-          `Email: ${f.email}`,
-          `Destination: ${f.dest||'Not sure yet'}`,
-          `Travel date: ${f.date||'Not specified'}`,
-          `Travellers: ${f.pax}`,
-          `Notes: ${f.notes||'None'}`
-        ].join('\n');
-        window.open(whatsappHref(message),'_blank','noopener,noreferrer');
-      }
-      setF({...f,name:'',phone:'',email:'',notes:''})}
-    catch(err){setMsg(err.message)}};
+  const submit=async e=>{e.preventDefault();setMsg('');setSentEnquiry(null);
+    const message=[
+      'New Shamzi Tours & Travels enquiry',
+      `Name: ${f.name}`,
+      `Phone: ${f.phone}`,
+      `Email: ${f.email}`,
+      `Destination: ${f.dest||'Not sure yet'}`,
+      `Travel date: ${f.date||'Not specified'}`,
+      `Travellers: ${f.pax}`,
+      `Notes: ${f.notes||'None'}`
+    ].join('\n');
+    let emailHref=null;
+    const adminEmail=(set.email||'').trim();
+    if(/^\S+@\S+\.\S+$/.test(adminEmail)){
+      emailHref=`mailto:${encodeURIComponent(adminEmail)}?subject=${encodeURIComponent('New Shamzi Tours & Travels enquiry')}&body=${encodeURIComponent(message)}`;
+    }
+    try{await api('/enquiries',{method:'POST',body:f})}
+    catch(err){setMsg(err.message);return}
+    const whatsappUrl=whatsappNumber?whatsappHref(message):null;
+    setMsg(emailHref
+      ?`Thanks ${f.name.split(' ')[0]}, your enquiry is saved. Review and send the WhatsApp message and email draft.`
+      :`Thanks ${f.name.split(' ')[0]}, your enquiry is saved. Configure the admin contact email in Site settings to enable email drafts.`);
+    setSentEnquiry({whatsappUrl,emailHref});
+    if(whatsappUrl)window.open(whatsappUrl,'_blank','noopener,noreferrer');
+    if(emailHref)window.open(emailHref,'_blank','noopener,noreferrer');
+    setF({...f,name:'',phone:'',email:'',notes:''})};
   return(<>
     <header className={solid?'solid':''}><div className="wrap"><nav>
       <a className="logo" href="#home"><img src="/logo.png" alt="Shamzi Tours & Travels"/></a>
@@ -92,7 +100,12 @@ function Home(){
         <label>Travel date<input type="date" value={f.date} onChange={upd('date')}/></label>
         <label>Travellers<input type="number" min="1" value={f.pax} onChange={upd('pax')}/></label>
         <label className="full">Notes<textarea rows="3" value={f.notes} onChange={upd('notes')}/></label>
-        <button className="btn" type="submit">Send enquiry</button><div id="msg" role="status">{msg}</div></form></div></section>
+        <button className="btn" type="submit">Send enquiry</button><div id="msg" role="status">{msg}
+          {sentEnquiry&&<span className="followup-links">
+            {sentEnquiry.whatsappUrl&&<a href={sentEnquiry.whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp message</a>}
+            {sentEnquiry.emailHref&&<a href={sentEnquiry.emailHref}>Open email draft</a>}
+          </span>}
+        </div></form></div></section>
     <main className="wrap">
       <section className="dest" id="destinations"><h2>Destinations</h2><div className="bar"/>
         <div className="tabs">{regions.map(r=><button key={r} className={r===region?'on':''} onClick={()=>setRegion(r)}>{r}</button>)}</div>
