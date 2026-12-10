@@ -13,6 +13,11 @@
       "use": "@vercel/node"
     }
   ],
+  "functions": {
+    "server/index.js": {
+      "includeFiles": "client/dist/**"
+    }
+  },
   "routes": [
     {
       "src": "/api/(.*)",
@@ -23,7 +28,7 @@
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "dest": "/server/index.js"
     }
   ]
 }
