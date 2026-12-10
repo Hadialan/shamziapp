@@ -114,7 +114,11 @@ function Home(){
     </main>
 
     <footer><div className="wrap"><a className="logo" href="#home"><img src="/logo.png" alt="Shamzi"/></a>
-      <span>© {new Date().getFullYear()} Shamzi Tours &amp; Travels · <a href={`tel:${whatsappNumber}`}>{contactPhone}</a>{set.email&&` · ${set.email}`}</span></div></footer>
+      <div className="footer-info">
+        <span>© {new Date().getFullYear()} Shamzi Tours &amp; Travels</span>
+        <span>Contact no.: <a href="tel:+919633896904">IND +91 96338 96904</a> · <a href="tel:+971569073866">UAE +971569073866</a></span>
+        <span>Email: <a href="mailto:infoshamzitours@gmail.com">infoshamzitours@gmail.com</a></span>
+      </div></div></footer>
     <a className="whatsapp" href={whatsappNumber?whatsappHref('Hello Shamzi Tours & Travels, I would like to know more about your travel services.'): '#plan'}
       target={whatsappNumber?'_blank':undefined} rel={whatsappNumber?'noopener noreferrer':undefined} aria-label="Chat with Shamzi Tours & Travels on WhatsApp">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.88 3 3.06 8.78 3.06 15.9c0 2.27.6 4.49 1.74 6.45L3 29l6.84-1.78a13.1 13.1 0 0 0 6.2 1.56h.01c7.16 0 12.98-5.79 12.98-12.9 0-3.45-1.35-6.69-3.8-9.12A12.9 12.9 0 0 0 16.04 3Zm0 23.58h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.06 1.06 1.08-3.94-.26-.4a10.62 10.62 0 0 1-1.64-5.69c0-5.88 4.82-10.67 10.7-10.67 2.85 0 5.53 1.11 7.54 3.12a10.56 10.56 0 0 1 3.13 7.53c0 5.88-4.81 10.7-10.69 10.7Zm5.87-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.62-.52-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.11 1.32 3.33.16.21 2.28 3.46 5.52 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/></svg>

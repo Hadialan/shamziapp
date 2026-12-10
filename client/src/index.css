@@ -105,6 +105,8 @@ form .btn{justify-self:start}
 footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 footer .logo img{height:36px}
+.footer-info{display:flex;flex-direction:column;gap:4px;text-align:right}
+.footer-info a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 /* WhatsApp contact */
 .whatsapp{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;align-items:center;gap:9px;height:56px;padding:0 18px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.32);transition:transform .2s,box-shadow .2s}
@@ -207,6 +209,7 @@ footer .logo img{height:36px}
 	form .full,#msg{grid-column:1}
 	footer .wrap{justify-content:center;text-align:center}
 	footer .logo{margin:0 auto}
+	.footer-info{text-align:center}
 	.whatsapp{right:14px;bottom:14px;height:52px;padding:0 15px}
 }
 
