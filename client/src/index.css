@@ -97,6 +97,8 @@ form .full{grid-column:1/-1}
 form .btn{justify-self:start}
 #msg{grid-column:1/-1;color:var(--gold);min-height:24px}
 .plan .head{text-align:center}.plan .bar{margin:10px auto}
+.contact-call{margin-top:12px;color:var(--muted)}
+.contact-call a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}

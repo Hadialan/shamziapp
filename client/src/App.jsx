@@ -1,4 +1,4 @@
-import {useEffect,useState,Fragment} from 'react';
+import {useEffect,useState} from 'react';
 
 const api=async(p,o={},t)=>{
   const r=await fetch('/api'+p,{...o,headers:{'Content-Type':'application/json',...(t&&{Authorization:'Bearer '+t})},body:o.body&&JSON.stringify(o.body)});
@@ -7,6 +7,7 @@ const api=async(p,o={},t)=>{
   return j;
 };
 const bgOf=d=>d.image?`url(${d.image}) center/cover`:d.bg;
+const defaultContactPhone='+971569073866';
 const defaultServices=[
   {icon:'✈️',title:'Flight tickets',description:'Find the right flights for your route and budget.'},
   {icon:'🏨',title:'Hotel booking',description:'Comfortable stays selected around your plans.'},
@@ -15,33 +16,21 @@ const defaultServices=[
   {icon:'🌴',title:'Holiday packages',description:'Thoughtfully planned trips for every kind of traveller.'},
   {icon:'📄',title:'Certificate attestation',description:'Support with document attestation requirements.'}
 ];
-const staticDestinations=[
-  ['Asia','Thailand','#7fd0d8','#2f7a4e'],['Asia','Japan','#a6c8f0','#d8564a'],
-  ['Asia','Bali','#8ac0e8','#2f6a3a'],['Asia','Dubai','#f0a868','#1d2e56'],
-  ['Europe','Santorini','#7fb4e8','#2a6fd0'],['Europe','Paris','#e8b27a','#6b7a99'],
-  ['North America','Banff','#9cc4ee','#2a6a4a'],['South America','Machu Picchu','#9cc4e8','#4e9a6a'],
-  ['Africa','Safari, Kenya','#f4b66a','#8a5a2a'],['Oceania','Sydney','#8ac0f0','#2a5a9a']
-].map(([region,name,start,end])=>({
-  id:`${region}-${name}`,region,name,bg:`linear-gradient(${start},${end})`,image:''
-}));
+
 export default function App(){
   return location.pathname.startsWith('/admin')?<Admin/>:<Home/>;
 }
 
 /* ---------------- Public site ---------------- */
 function Home(){
-  const [dests,setDests]=useState(staticDestinations),[set,setSet]=useState({}),[services,setServices]=useState(defaultServices),[region,setRegion]=useState('Asia');
+  const [dests,setDests]=useState([]),[set,setSet]=useState({}),[services,setServices]=useState(defaultServices),[region,setRegion]=useState('Asia');
   const [menu,setMenu]=useState(false),[solid,setSolid]=useState(false);
   const [f,setF]=useState({name:'',phone:'',email:'',dest:'',date:'',pax:2,notes:''}),[msg,setMsg]=useState('');
-  useEffect(()=>{
-    api('/destinations').then(data=>{
-      if(Array.isArray(data)&&data.length>0)setDests(data);
-      else console.warn('Destination API returned no destinations; showing built-in defaults.');
-    }).catch(error=>console.error('Could not load destinations; showing built-in defaults.',error));
-    api('/settings').then(setSet);api('/services').then(setServices).catch(()=>{});
+  useEffect(()=>{api('/destinations').then(setDests);api('/settings').then(setSet);api('/services').then(setServices).catch(()=>{});
     const h=()=>setSolid(scrollY>40);addEventListener('scroll',h);return()=>removeEventListener('scroll',h)},[]);
   const regions=[...new Set(dests.map(d=>d.region))];
-  const whatsappNumber='919633896904';
+  const contactPhone=set.phone||defaultContactPhone;
+  const whatsappNumber=contactPhone.replace(/\D/g,'');
   const whatsappHref=message=>`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   const upd=k=>e=>setF({...f,[k]:e.target.value});
   const submit=async e=>{e.preventDefault();setMsg('');
@@ -72,7 +61,7 @@ function Home(){
       <button className="menu" onClick={()=>setMenu(!menu)} aria-label="Menu">☰</button></nav></div></header>
 
     <section className="hero" id="home"><div className="wrap"><div>
-      <h1>{(set.heroTitle||'Fly High,\nPay Low').split(/\r?\n|<br\s*\/?>/i).map((line,i)=><Fragment key={i}>{i>0&&<br/>}{line}</Fragment>)}</h1><p>{set.heroText}</p>
+      <h1>{set.heroTitle||'Explore the World Together'}</h1><p>{set.heroText}</p>
       <a className="btn" href="#destinations">Explore destinations →</a></div>
       <div className="stack"><img className="photo a" src="/photo.a.jpg" alt="Santorini, Greece"/><img className="photo b" src="/photo.b.jpg" alt="Banff, Canada"/></div></div></section>
 
@@ -93,7 +82,8 @@ function Home(){
     </main>
 
     <section className="plan" id="plan"><div className="wrap"><div className="head"><h2>Plan your <span>trip</span></h2><div className="bar"/>
-      <p style={{color:'var(--muted)'}}>Tell us where you want to go. We'll reply with a tailored plan.</p></div>
+      <p style={{color:'var(--muted)'}}>Tell us where you want to go. We'll reply with a tailored plan.</p>
+      <p className="contact-call">Contact: <a href={`tel:${whatsappNumber}`}>{contactPhone}</a></p></div>
       <form onSubmit={submit}>
         <label>Full name<input value={f.name} onChange={upd('name')} required/></label>
         <label>Phone<input type="tel" value={f.phone} onChange={upd('phone')} required/></label>
@@ -111,7 +101,7 @@ function Home(){
     </main>
 
     <footer><div className="wrap"><a className="logo" href="#home"><img src="/logo.png" alt="Shamzi"/></a>
-      <span>© {new Date().getFullYear()} Shamzi Tours &amp; Travels{set.phone&&` · ${set.phone}`}{set.email&&` · ${set.email}`}</span></div></footer>
+      <span>© {new Date().getFullYear()} Shamzi Tours &amp; Travels · <a href={`tel:${whatsappNumber}`}>{contactPhone}</a>{set.email&&` · ${set.email}`}</span></div></footer>
     <a className="whatsapp" href={whatsappNumber?whatsappHref('Hello Shamzi Tours & Travels, I would like to know more about your travel services.'): '#plan'}
       target={whatsappNumber?'_blank':undefined} rel={whatsappNumber?'noopener noreferrer':undefined} aria-label="Chat with Shamzi Tours & Travels on WhatsApp">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.88 3 3.06 8.78 3.06 15.9c0 2.27.6 4.49 1.74 6.45L3 29l6.84-1.78a13.1 13.1 0 0 0 6.2 1.56h.01c7.16 0 12.98-5.79 12.98-12.9 0-3.45-1.35-6.69-3.8-9.12A12.9 12.9 0 0 0 16.04 3Zm0 23.58h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.06 1.06 1.08-3.94-.26-.4a10.62 10.62 0 0 1-1.64-5.69c0-5.88 4.82-10.67 10.7-10.67 2.85 0 5.53 1.11 7.54 3.12a10.56 10.56 0 0 1 3.13 7.53c0 5.88-4.81 10.7-10.69 10.7Zm5.87-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.62-.52-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.11 1.32 3.33.16.21 2.28 3.46 5.52 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/></svg>
@@ -171,15 +161,23 @@ function Admin(){
       <div className="admin-list">{dests.map(d=><div className="row" key={d.id}><b>{d.name}</b><span>{d.region}</span>
         <button className="sm" type="button" onClick={()=>editD(d)}>Edit</button><button className="sm del" type="button" onClick={()=>delD(d)}>Delete</button></div>)}</div></div>}
 
-    {tab==='services'&&<form className="box row col" onSubmit={saveServices}>{services.map((service,index)=><div className="row service-edit" key={index}><label>Icon<input value={service.icon} onChange={e=>updateService(index,'icon',e.target.value)}/></label>
-      <label>Title<input value={service.title} onChange={e=>updateService(index,'title',e.target.value)}/></label><label>Description<input value={service.description} onChange={e=>updateService(index,'description',e.target.value)}/></label>
-      <button className="sm del" type="button" onClick={()=>setServices(services.filter((_,i)=>i!==index))}>Remove</button></div>)}
+    {tab==='services'&&<form className="box row col" onSubmit={saveServices}>
+      {services.map((service,index)=><div className="row service-edit" key={index}>
+        <label>Icon<input value={service.icon} onChange={e=>updateService(index,'icon',e.target.value)}/></label>
+        <label>Title<input value={service.title} onChange={e=>updateService(index,'title',e.target.value)}/></label>
+        <label>Description<input value={service.description} onChange={e=>updateService(index,'description',e.target.value)}/></label>
+        <button className="sm del" type="button" onClick={()=>setServices(services.filter((_,i)=>i!==index))}>Remove</button>
+      </div>)}
       <div className="row"><button className="sm" type="button" onClick={()=>setServices([...services,{icon:'✨',title:'New service',description:'Add a short description.'}])}>Add service</button>
-      <button className="btn" type="submit">Save services</button><span className="ok">{saved}</span></div></form>}
+        <button className="btn" type="submit">Save services</button><span className="ok">{saved}</span></div>
+    </form>}
 
-    {tab==='settings'&&<form className="box row col" onSubmit={saveSet}><label>Hero title<input value={set.heroTitle||''} onChange={sk('heroTitle')}/></label>
-      <label>Hero text<input value={set.heroText||''} onChange={sk('heroText')}/></label><label>Contact phone<input value={set.phone||''} onChange={sk('phone')}/></label>
-      <label>Contact email<input value={set.email||''} onChange={sk('email')}/></label><div className="row"><button className="btn" type="submit">Save changes</button><span className="ok">{saved}</span></div></form>}
+    {tab==='settings'&&<form className="box row col" onSubmit={saveSet}>
+      <label>Hero title<input value={set.heroTitle||''} onChange={sk('heroTitle')}/></label>
+      <label>Hero text<input value={set.heroText||''} onChange={sk('heroText')}/></label>
+      <label>Contact phone<input value={set.phone||''} onChange={sk('phone')}/></label>
+      <label>Contact email<input value={set.email||''} onChange={sk('email')}/></label>
+      <div className="row"><button className="btn" type="submit">Save changes</button><span className="ok">{saved}</span></div></form>}
   </div>);
 }
 

@@ -4,6 +4,7 @@ import fs from 'fs'; import crypto from 'crypto'; import path from 'path'; impor
 const {PORT=5000,ADMIN_USER,ADMIN_PASS,JWT_SECRET}=process.env;
 const dir=path.dirname(fileURLToPath(import.meta.url)), F=path.join(dir,'data.json');
 const isVercel=process.env.VERCEL==='1';
+const defaultContactPhone='+971569073866';
 const databaseUrl=process.env.DATABASE_URL||process.env.POSTGRES_URL;
 const sql=databaseUrl?neon(databaseUrl):null;
 const g=(a,b)=>`linear-gradient(${a},${b})`;
@@ -16,7 +17,7 @@ const defaultServices=[
  {icon:'📄',title:'Certificate attestation',description:'Support with document attestation requirements.'}
 ];
 const seed={
- settings:{heroTitle:'Explore the World Together',heroText:'Discover breathtaking destinations, create unforgettable memories, and let Shamzi plan your next adventure.',phone:'',email:''},
+ settings:{heroTitle:'Explore the World Together',heroText:'Discover breathtaking destinations, create unforgettable memories, and let Shamzi plan your next adventure.',phone:defaultContactPhone,email:''},
  destinations:[['Asia','Thailand',g('#7fd0d8','#2f7a4e')],['Asia','Japan',g('#a6c8f0','#d8564a')],['Asia','Bali',g('#8ac0e8','#2f6a3a')],['Asia','Dubai',g('#f0a868','#1d2e56')],
   ['Europe','Santorini',g('#7fb4e8','#2a6fd0')],['Europe','Paris',g('#e8b27a','#6b7a99')],['North America','Banff',g('#9cc4ee','#2a6a4a')],
   ['South America','Machu Picchu',g('#9cc4e8','#4e9a6a')],['Africa','Safari, Kenya',g('#f4b66a','#8a5a2a')],['Oceania','Sydney',g('#8ac0f0','#2a5a9a')]]
@@ -70,7 +71,10 @@ const wrap=fn=>(req,res)=>Promise.resolve().then(()=>fn(req,res)).catch(error=>{
 
 // public
 app.get('/api/destinations',wrap(async(q,r)=>r.json((await readState()).destinations)));
-app.get('/api/settings',wrap(async(q,r)=>r.json((await readState()).settings)));
+app.get('/api/settings',wrap(async(q,r)=>{
+ const settings=(await readState()).settings;
+ r.json({...settings,phone:settings.phone||defaultContactPhone});
+}));
 app.get('/api/services',wrap(async(q,r)=>r.json((await readState()).services||defaultServices)));
 app.post('/api/enquiries',wrap((req,res)=>{
  const b=req.body||{}, e={id:crypto.randomUUID(),name:s(b.name,100),phone:s(b.phone,30),email:s(b.email,120),dest:s(b.dest,100),date:s(b.date,20),pax:Number(b.pax)||1,notes:s(b.notes,1000),status:'new',createdAt:new Date().toISOString()};
@@ -124,4 +128,6 @@ app.put('/api/admin/settings',auth,wrap(async(req,res)=>{const b=req.body||{};
 // serve built React app in production
 const dist=path.join(dir,'../client/dist');
 if(fs.existsSync(dist)){app.use(express.static(dist));app.get('*',(q,r)=>r.sendFile(path.join(dist,'index.html')))}
-app.listen(PORT,()=>console.log(`Shamzi server on http://localhost:${PORT}`));
+if(!isVercel)app.listen(PORT,()=>console.log(`Shamzi server on http://localhost:${PORT}`));
+
+export default app;
